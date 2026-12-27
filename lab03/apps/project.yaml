@@ -1,0 +1,11 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: lab03
+  namespace: argocd
+spec:
+  sourceRepos:
+    - https://github.com/example-org/*
+  destinations:
+    - server: https://kubernetes.default.svc
+      namespace: lab03-dev

@@ -1,0 +1,32 @@
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: lab03
+  namespace: argocd
+spec:
+  goTemplate: true
+  goTemplateOptions: ["missingkey=error"]
+  generators:
+    - list:
+        elements:
+          - env: dev
+            valuesFile: values-dev.yaml
+          - env: prod
+            valuesFile: values-production.yaml
+  template:
+    metadata:
+      name: "lab03-{{.env}}"
+    spec:
+      project: lab03
+      source:
+        repoURL: https://github.com/b-beyaz/sre-lab-02.git
+        targetRevision: master
+        path: lab03/chart
+        helm:
+          valueFiles: [values.yaml, "{{.valuesFile}}"]
+      destination:
+        server: https://kubernetes.default.svc
+        namespace: "lab03-{{.env}}"
+      syncPolicy:
+        automated: {prune: true, selfHeal: true}
+        syncOptions: [CreateNamespace=true]
