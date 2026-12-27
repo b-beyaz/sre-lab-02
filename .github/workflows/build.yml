@@ -13,6 +13,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Check AWS_ROLE_ARN
+        run: |
+          if [ -z "$AWS_ROLE_ARN" ]; then
+            echo "AWS_ROLE_ARN eksik"
+          exit 1
+          else
+            echo "AWS_ROLE_ARN tanımlı"
+          fi
+        env:
+          DB_PASSWORD: ${{ vars.AWS_ROLE_ARN }}
+
       - uses: aws-actions/configure-aws-credentials@v4
         with:
           role-to-assume: ${{ vars.AWS_ROLE_ARN }}
