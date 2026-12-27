@@ -6,4 +6,4 @@ serviceAccount:
 service:
   targetPort: 80
 probes:
-  readinessPath: /healthy
+  readinessPath: /healthz
