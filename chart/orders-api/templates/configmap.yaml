@@ -3,5 +3,5 @@ kind: ConfigMap
 metadata:
   name: {{ .Release.Name }}
 data:
-  AWS_REGION: {{ .Values.aws.region | quote }}
+  AWS_DEFAULT_REGION: {{ .Values.aws.region | quote }}
   DB_SECRET_ID: {{ .Values.db.secretId | quote }}
