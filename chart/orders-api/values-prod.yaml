@@ -1,0 +1,9 @@
+image:
+  repository: "453388806962.dkr.ecr.eu-north-1.amazonaws.com/sre-lab/app"
+  tag: "1.0.0"
+serviceAccount:
+  name: orders-api-sa
+service:
+  targetPort: 80
+probes:
+  readinessPath: /healthy
