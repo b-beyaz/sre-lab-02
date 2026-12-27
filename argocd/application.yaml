@@ -10,7 +10,7 @@ spec:
     targetRevision: main
     path: chart/orders-api
     helm:
-      valueFiles: [values.yaml, values-production.yaml]
+      valueFiles: [values.yaml, values-prod.yaml]
   destination:
     server: https://kubernetes.default.svc
     namespace: shop
