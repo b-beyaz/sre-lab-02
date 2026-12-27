@@ -22,7 +22,7 @@ jobs:
             echo "AWS_ROLE_ARN tanımlı"
           fi
         env:
-          DB_PASSWORD: ${{ vars.AWS_ROLE_ARN }}
+          AWS_ROLE_ARN: ${{ vars.AWS_ROLE_ARN }}
 
       - uses: aws-actions/configure-aws-credentials@v4
         with:
