@@ -144,7 +144,7 @@ resource "aws_security_group" "db" {
     from_port       = 5432
     to_port         = 5432
     protocol        = "tcp"
-    security_groups = [aws_security_group.bastion.id]
+    security_groups = [aws_eks_cluster.lab.vpc_config[0].cluster_security_group_id]
   }
 }
 
@@ -195,7 +195,7 @@ resource "aws_iam_role_policy" "app" {
     Statement = [{
       Effect   = "Allow"
       Action   = "secretsmanager:GetSecretValue"
-      Resource = "arn:aws:secretsmanager:${var.region}:${data.aws_caller_identity.me.account_id}:secret:sre-lab/prod/db-*"
+      Resource = "arn:aws:secretsmanager:${var.region}:${data.aws_caller_identity.me.account_id}:secret:sre-lab/db-*"
     }]
   })
 }
@@ -203,7 +203,7 @@ resource "aws_iam_role_policy" "app" {
 resource "aws_eks_pod_identity_association" "app" {
   cluster_name    = aws_eks_cluster.lab.name
   namespace       = "shop"
-  service_account = "orders-api"
+  service_account = "orders-api-sa"
   role_arn        = aws_iam_role.app.arn
 }
 

@@ -12,7 +12,7 @@ spec:
           - env: dev
             valuesFile: values-dev.yaml
           - env: prod
-            valuesFile: values-production.yaml
+            valuesFile: values-prod.yaml
   template:
     metadata:
       name: "lab03-{{.env}}"
