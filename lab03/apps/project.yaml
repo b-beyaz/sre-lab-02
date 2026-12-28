@@ -5,7 +5,9 @@ metadata:
   namespace: argocd
 spec:
   sourceRepos:
-    - https://github.com/example-org/*
+    - https://github.com/b-beyaz/sre-lab-02.git
   destinations:
     - server: https://kubernetes.default.svc
       namespace: lab03-dev
+    - server: https://kubernetes.default.svc
+      namespace: lab03-prod
