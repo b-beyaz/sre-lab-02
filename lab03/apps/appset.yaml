@@ -20,7 +20,7 @@ spec:
       project: lab03
       source:
         repoURL: https://github.com/b-beyaz/sre-lab-02.git
-        targetRevision: master
+        targetRevision: main
         path: lab03/chart
         helm:
           valueFiles: [values.yaml, "{{.valuesFile}}"]
