@@ -11,3 +11,9 @@ spec:
       namespace: lab03-dev
     - server: https://kubernetes.default.svc
       namespace: lab03-prod
+  
+  clusterResourceWhitelist:
+    - group: ''
+      kind: Namespace
+    - group: scheduling.k8s.io
+      kind: PriorityClass
