@@ -1,4 +1,4 @@
 appEnv: prod
-replicaCount: 2
+replicaCount: 3
 autoscaling:
   minReplicas: 3
